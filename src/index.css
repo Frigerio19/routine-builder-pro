@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Julieta Vigano Studio — Dusty Rose + Charcoal */
+    --background: 0 12% 97%;
+    --foreground: 0 0% 18%;
+
+    --card: 0 10% 98%;
+    --card-foreground: 0 0% 18%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 18%;
+
+    --primary: 0 28% 65%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 15% 92%;
+    --secondary-foreground: 0 0% 22%;
+
+    --muted: 0 8% 94%;
+    --muted-foreground: 0 0% 45%;
+
+    --accent: 340 18% 72%;
+    --accent-foreground: 340 25% 20%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 8% 89%;
+    --input: 0 8% 89%;
+    --ring: 0 28% 65%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 15%;
+    --sidebar-foreground: 0 10% 88%;
+    --sidebar-primary: 0 28% 70%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 5% 20%;
+    --sidebar-accent-foreground: 0 10% 88%;
+    --sidebar-border: 0 5% 22%;
+    --sidebar-ring: 0 28% 65%;
+
+    /* Custom tokens */
+    --julieta: 0 28% 65%;
+    --julieta-light: 0 25% 80%;
+    --julieta-dark: 0 30% 50%;
+    --sage: 340 18% 72%;
+    --sage-foreground: 340 25% 20%;
+    --bone: 0 12% 97%;
+    --clay: 0 0% 18%;
+    --sand: 0 15% 92%;
+
+    /* Shadows */
+    --shadow-soft: 0 1px 2px rgba(0,0,0,0.02), 0 8px 16px -4px rgba(0,0,0,0.04);
+    --shadow-card: 0 1px 3px rgba(0,0,0,0.03), 0 12px 24px -8px rgba(0,0,0,0.05);
+    --shadow-elevated: 0 4px 6px rgba(0,0,0,0.03), 0 20px 40px -12px rgba(0,0,0,0.08);
+  }
+
+  .dark {
+    --background: 0 0% 8%;
+    --foreground: 0 10% 92%;
+    --card: 0 0% 10%;
+    --card-foreground: 0 10% 92%;
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 10% 92%;
+    --primary: 0 28% 65%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 5% 16%;
+    --secondary-foreground: 0 10% 92%;
+    --muted: 0 5% 16%;
+    --muted-foreground: 0 5% 55%;
+    --accent: 340 15% 28%;
+    --accent-foreground: 340 18% 85%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 5% 18%;
+    --input: 0 5% 18%;
+    --ring: 0 28% 65%;
+    --sidebar-background: 0 0% 6%;
+    --sidebar-foreground: 0 10% 85%;
+    --sidebar-primary: 0 28% 70%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 5% 14%;
+    --sidebar-accent-foreground: 0 10% 85%;
+    --sidebar-border: 0 5% 16%;
+    --sidebar-ring: 0 28% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Fraunces', serif;
+    letter-spacing: -0.03em;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Fraunces', serif;
+    letter-spacing: -0.03em;
+  }
+  .font-sans {
+    font-family: 'Instrument Sans', sans-serif;
+    letter-spacing: -0.01em;
+  }
+  .font-mono-data {
+    font-family: 'Geist Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  .font-portal-display {
+    font-family: 'Playfair Display', serif;
+    letter-spacing: -0.02em;
+  }
+  .font-portal-sans {
+    font-family: 'DM Sans', sans-serif;
+  }
+  .font-portal-mono {
+    font-family: 'DM Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  .shadow-studio { box-shadow: var(--shadow-soft); }
+  .shadow-studio-card { box-shadow: var(--shadow-card); }
+  .shadow-studio-elevated { box-shadow: var(--shadow-elevated); }
+  .shadow-portal-card { box-shadow: 0 2px 14px rgba(0,0,0,0.07); }
+  .shadow-portal-footer { box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+  .animate-studio { transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+  .scrollbar-none::-webkit-scrollbar { display: none; }
+  .scrollbar-none { scrollbar-width: none; }
+  @keyframes portal-check-pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+  }
+  .animate-check-pop { animation: portal-check-pop 0.25s ease-out; }
+}

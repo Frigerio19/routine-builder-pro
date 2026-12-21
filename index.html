@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Julieta Vigano - Entrenadora</title>
+    <meta name="description" content="Soy Juli Vigano, entrenadora y coach online. Te acompaño con rutinas personalizadas para que entrenes con confianza, estés donde estés.">
+    <meta name="author" content="Julieta Vigano" />
+    
+    
+    <meta property="og:type" content="website" />
+    <link id="app-manifest" rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#B5838D" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link id="app-touch-icon" rel="apple-touch-icon" href="/app-icon.svg" />
+    <script>
+      // If this is a client portal URL (/c/:token), swap manifest BEFORE React mounts
+      // so iOS "Add to Home Screen" picks up start_url=/c/:token and not "/".
+      (function() {
+        try {
+          var m = window.location.pathname.match(/^\/c\/([^\/?#]+)/);
+          if (!m) return;
+          var token = m[1];
+          var SUPABASE_URL = "https://ozwyxpffmpoupvgaqjij.supabase.co";
+          var manifestUrl = SUPABASE_URL + "/functions/v1/client-manifest?token=" + encodeURIComponent(token);
+          var iconUrl = SUPABASE_URL + "/functions/v1/client-manifest?token=" + encodeURIComponent(token) + "&mode=icon";
+          var link = document.getElementById("app-manifest");
+          if (link) link.setAttribute("href", manifestUrl);
+          var icon = document.getElementById("app-touch-icon");
+          if (icon) icon.setAttribute("href", iconUrl);
+          // Also strip ?forceHideBadge or other query params from the URL the user is about to bookmark
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://ozwyxpffmpoupvgaqjij.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://ozwyxpffmpoupvgaqjij.supabase.co">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Instrument+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+  
+  
+  
+  <meta property="og:image" content="https://storage.googleapis.com/gpt-engineer-file-uploads/0XTHBcQtr5b09FsR8TS4GQXfVAB3/social-images/social-1776444820478-og-preview.webp">
+  <meta name="twitter:image" content="https://storage.googleapis.com/gpt-engineer-file-uploads/0XTHBcQtr5b09FsR8TS4GQXfVAB3/social-images/social-1776444820478-og-preview.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  
+  
+  
+  <link rel="icon" type="image/svg+xml" href="/app-icon.svg">
+  <meta property="og:title" content="Julieta Vigano - Entrenadora">
+  <meta name="twitter:title" content="Julieta Vigano - Entrenadora">
+  <meta property="og:description" content="Soy Juli Vigano, entrenadora y coach online. Te acompaño con rutinas personalizadas para que entrenes con confianza, estés donde estés.">
+  <meta name="twitter:description" content="Soy Juli Vigano, entrenadora y coach online. Te acompaño con rutinas personalizadas para que entrenes con confianza, estés donde estés.">
+</head>
+  <body>
+    <style>
+      #app-splash {
+        position: fixed; inset: 0; z-index: 9999;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        background: linear-gradient(180deg, #FAF7F5 0%, #F2E6E8 100%);
+        font-family: 'Fraunces', Georgia, serif;
+        transition: opacity .35s ease;
+      }
+      #app-splash.hide { opacity: 0; pointer-events: none; }
+      #app-splash .mark {
+        width: 88px; height: 88px; border-radius: 22px;
+        background: linear-gradient(135deg, #B5838D 0%, #C4A0B0 100%);
+        box-shadow: 0 18px 40px -12px rgba(181, 131, 141, .45);
+        display: flex; align-items: center; justify-content: center;
+        color: #fff; font-style: italic; font-size: 34px; letter-spacing: -1px;
+        margin-bottom: 22px;
+      }
+      #app-splash .name { color: #2D2D2D; font-size: 22px; letter-spacing: .2px; }
+      #app-splash .sub {
+        margin-top: 6px; color: #8a6f74; font-size: 12px;
+        font-family: 'DM Sans', system-ui, sans-serif;
+        text-transform: uppercase; letter-spacing: .22em;
+      }
+      #app-splash .spinner {
+        margin-top: 28px; width: 22px; height: 22px; border-radius: 50%;
+        border: 2px solid rgba(181, 131, 141, .25);
+        border-top-color: #B5838D;
+        animation: app-splash-spin .8s linear infinite;
+      }
+      @keyframes app-splash-spin { to { transform: rotate(360deg); } }
+      @media (prefers-color-scheme: dark) {
+        #app-splash { background: linear-gradient(180deg, #2D2D2D 0%, #1f1a1b 100%); }
+        #app-splash .name { color: #FAF7F5; }
+      }
+    </style>
+    <div id="app-splash">
+      <div class="mark">JV</div>
+      <div class="name">Juli Vigano</div>
+      <div class="sub">Coaching Online</div>
+      <div class="spinner"></div>
+    </div>
+    <div id="root"></div>
+    <script>
+      (function() {
+        var RECOVERY_KEY = "jv-boot-recovery-attempted";
+        window.setTimeout(function() {
+          try {
+            var mounted = window.__jvAppMounted === true;
+            var root = document.getElementById("root");
+            if (mounted || (root && root.childElementCount > 0)) {
+              window.sessionStorage.removeItem(RECOVERY_KEY);
+              return;
+            }
+
+            var splash = document.getElementById("app-splash");
+            if (window.sessionStorage.getItem(RECOVERY_KEY) === "1") {
+              if (splash && !document.getElementById("app-recovery-message")) {
+                var msg = document.createElement("button");
+                msg.id = "app-recovery-message";
+                msg.type = "button";
+                msg.textContent = "Tocar para reintentar";
+                msg.style.cssText = "margin-top:18px;border:0;border-radius:999px;padding:10px 18px;background:#B5838D;color:#fff;font:600 13px 'DM Sans',system-ui,sans-serif;";
+                msg.onclick = function() { window.location.reload(); };
+                splash.appendChild(msg);
+              }
+              return;
+            }
+
+            window.sessionStorage.setItem(RECOVERY_KEY, "1");
+            var jobs = [];
+            if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+              jobs.push(navigator.serviceWorker.getRegistrations().then(function(regs) {
+                return Promise.all(regs.map(function(reg) { return reg.unregister(); }));
+              }));
+            }
+            if (window.caches && window.caches.keys) {
+              jobs.push(window.caches.keys().then(function(keys) {
+                return Promise.all(keys.map(function(key) { return window.caches.delete(key); }));
+              }));
+            }
+            Promise.all(jobs).finally(function() { window.location.reload(); });
+          } catch (e) {}
+        }, 7000);
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,1 @@
+ALTER TABLE public.brand_settings ADD COLUMN website_url text DEFAULT NULL;

@@ -1,0 +1,1 @@
+UPDATE workout_programs SET updated_at = now() WHERE id = '020d0832-e8db-40c5-850f-153d41e86f61';

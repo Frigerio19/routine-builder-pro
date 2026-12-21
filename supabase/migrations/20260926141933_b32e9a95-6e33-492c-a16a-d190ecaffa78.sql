@@ -1,0 +1,1 @@
+REVOKE ALL ON FUNCTION public.cleanup_client_access_on_delete() FROM PUBLIC, anon, authenticated;

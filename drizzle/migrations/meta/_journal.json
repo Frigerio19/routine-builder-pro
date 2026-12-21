@@ -1,0 +1,76 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1792490842816,
+      "tag": "0000_anchored_billing",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1792491099702,
+      "tag": "0001_membership_next_due",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1792507061568,
+      "tag": "0002_service_plans",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1793386747730,
+      "tag": "0003_preserve_payment_coverage_on_plan_change",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1793461213175,
+      "tag": "0004_coach_activity_alerts",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797089358164,
+      "tag": "0005_set_logs_exercise_snapshot_and_records",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797089605443,
+      "tag": "0006_portal_set_logging_flag",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797089998309,
+      "tag": "0007_workout_duration_and_feedback",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1797097505760,
+      "tag": "0008_client_update_acknowledgements",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797097559504,
+      "tag": "0009_optimize_client_acknowledgement_policy",
+      "breakpoints": true
+    }
+  ]
+}

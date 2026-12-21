@@ -1,0 +1,1 @@
+ALTER POLICY "Coach reads own client acknowledgements" ON public.client_update_acknowledgements USING (EXISTS (SELECT 1 FROM public.clients c WHERE c.id = client_id AND c.user_id = (SELECT auth.uid())));

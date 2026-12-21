@@ -1,0 +1,2 @@
+ALTER TABLE public.brand_settings ADD COLUMN IF NOT EXISTS service_plans jsonb NOT NULL DEFAULT '[{"id":"online-mensual","name":"Plan online mensual","cycle_unit":"month","cycle_count":1,"amount":50000},{"id":"online-trimestral","name":"Plan online trimestral","cycle_unit":"month","cycle_count":3,"amount":120000}]'::jsonb;
+ALTER TABLE public.client_subscriptions ADD COLUMN IF NOT EXISTS plan_name text;

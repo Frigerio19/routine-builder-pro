@@ -1,0 +1,4 @@
+project_id = "ozwyxpffmpoupvgaqjij"
+
+[functions.client-manifest]
+verify_jwt = false
