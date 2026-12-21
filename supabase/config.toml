@@ -1,4 +1,19 @@
-project_id = "ozwyxpffmpoupvgaqjij"
+project_id = "isifdelyuaaijprpfwba"
 
 [functions.client-manifest]
 verify_jwt = false
+
+[functions.send-push]
+verify_jwt = true
+
+[functions.coach-assistant]
+verify_jwt = true
+
+[functions.sign-progress-photo]
+verify_jwt = false
+
+[functions.upload-progress-photo]
+verify_jwt = false
+
+[functions.process-scheduled-notifications]
+verify_jwt = true
