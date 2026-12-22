@@ -129,7 +129,7 @@ export async function uploadProgressPhotoByToken(
 ): Promise<string | null> {
   const compressed = await compressImage(file, 1200, 0.78);
   const b64 = await blobToBase64(compressed);
-  const url = `https://ozwyxpffmpoupvgaqjij.supabase.co/functions/v1/upload-progress-photo`;
+  const url = `https://isifdelyuaaijprpfwba.supabase.co/functions/v1/upload-progress-photo`;
   try {
     const res = await fetch(url, {
       method: "POST",
@@ -157,7 +157,7 @@ export async function uploadProgressPhotoByToken(
  *  Devolvemos signed URLs vía edge fn `sign-progress-photo`.
  */
 export async function signPhotoByToken(token: string, path: string): Promise<string | null> {
-  const url = `https://ozwyxpffmpoupvgaqjij.supabase.co/functions/v1/sign-progress-photo`;
+  const url = `https://isifdelyuaaijprpfwba.supabase.co/functions/v1/sign-progress-photo`;
   try {
     const res = await fetch(url, {
       method: "POST",
