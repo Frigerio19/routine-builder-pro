@@ -143,7 +143,23 @@
   }
   .animate-check-pop { animation: portal-check-pop 0.25s ease-out; }
 
-  /* Portal dark mode overrides for inline-styled components */
   .portal-dark .shadow-portal-card { box-shadow: 0 2px 14px rgba(0,0,0,0.3); }
   .portal-dark .shadow-portal-footer { box-shadow: 0 2px 10px rgba(0,0,0,0.25); }
+}
+
+/* Portal dark mode: CSS custom properties + structural overrides */
+:root {
+  --portal-bg: #F5F0EC;
+  --portal-card-bg: #FAFAF9;
+  --portal-text: #1A1410;
+  --portal-text-muted: #7A6E68;
+  --portal-border: #EDE8E3;
+}
+.portal-dark {
+  --portal-bg: #1A1614;
+  --portal-card-bg: #242020;
+  --portal-text: #EDE8E3;
+  --portal-text-muted: #A89E98;
+  --portal-border: #3A3432;
+  color-scheme: dark;
 }

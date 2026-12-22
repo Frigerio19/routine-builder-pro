@@ -14,14 +14,14 @@ export function usePortalDarkMode() {
   useEffect(() => {
     const root = document.documentElement;
     if (dark) {
-      root.classList.add("portal-dark");
+      root.classList.add("portal-dark", "dark");
     } else {
-      root.classList.remove("portal-dark");
+      root.classList.remove("portal-dark", "dark");
     }
     try {
       localStorage.setItem(KEY, dark ? "1" : "0");
     } catch {}
-    return () => root.classList.remove("portal-dark");
+    return () => root.classList.remove("portal-dark", "dark");
   }, [dark]);
 
   return { dark, toggle: () => setDark((v) => !v) };
