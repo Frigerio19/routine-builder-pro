@@ -18,6 +18,7 @@ import ClientUpdateNotice from "@/components/client-portal/ClientUpdateNotice";
 import { toast } from "sonner";
 import { differenceInCalendarDays, parseISO, addDays } from "date-fns";
 import { DUE_SOON_DAYS } from "@/lib/subscriptions";
+import { usePortalDarkMode, usePortalColors } from "@/lib/portalTheme";
 
 type View = "home" | "routine" | "progress" | "membership";
 
@@ -179,6 +180,8 @@ export default function ClientPortalPage() {
 
 
   const membershipAlert = useMemo(() => computeMembershipAlert(membership), [membership]);
+  const { dark, toggle: toggleDark } = usePortalDarkMode();
+  const colors = usePortalColors(dark);
 
   if (loading && !data) {
     return <DashboardSkeleton />;
@@ -250,13 +253,14 @@ export default function ClientPortalPage() {
   }
 
   return (
-    <>
+    <div className="min-h-screen transition-colors duration-300" style={{ backgroundColor: colors.bg, color: colors.text }}>
       {token && <ClientUpdateNotice key={token} token={token} />}
       {offline && (
         <button
           type="button"
           onClick={handleRetry}
-          className="w-full flex items-center justify-center gap-2 py-2 text-[11px] font-medium bg-secondary text-muted-foreground"
+          className="w-full flex items-center justify-center gap-2 py-2 text-[11px] font-medium"
+          style={{ backgroundColor: colors.bgCard, color: colors.textMuted }}
         >
           {retrying ? (
             <Loader2 className="h-3 w-3 animate-spin" />
@@ -286,7 +290,9 @@ export default function ClientPortalPage() {
         routineDisabled={routineDisabled}
         showMembership={membershipEnabled}
         membershipAlert={membershipAlert}
+        dark={dark}
+        onToggleDark={toggleDark}
       />}
-    </>
+    </div>
   );
 }

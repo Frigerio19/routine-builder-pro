@@ -1,8 +1,9 @@
-import { ReactNode, useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, Flag, Timer, X } from "lucide-react";
+import { ReactNode, useCallback, useEffect, useState } from "react";
+import { ArrowLeft, ArrowRight, Flag, SkipForward, Timer, X } from "lucide-react";
 import { WorkoutStep, elapsedSeconds, formatClock } from "@/lib/workout";
 import { getSupersetMeta } from "@/lib/supersets";
 import { PortalItem } from "./ExerciseCard";
+import RestTimer from "./RestTimer";
 
 interface Props {
   dayName: string;
@@ -23,11 +24,31 @@ const MUTED = "#7A6E68";
 const LABEL = "#A89E98";
 const DONE = "#4CAF6E";
 
+function parseRestSeconds(step: WorkoutStep<PortalItem>): number {
+  for (const it of step.items) {
+    const raw = (it as any).rest as string | undefined;
+    if (!raw) continue;
+    const s = raw.trim().toLowerCase();
+    const secMatch = s.match(/^(\d+)\s*(?:s|seg|sec|")?$/);
+    if (secMatch) return parseInt(secMatch[1], 10);
+    const minMatch = s.match(/^(\d+)\s*(?:m|min|'|:00)$/);
+    if (minMatch) return parseInt(minMatch[1], 10) * 60;
+    const mmssMatch = s.match(/^(\d+):(\d{2})$/);
+    if (mmssMatch) return parseInt(mmssMatch[1], 10) * 60 + parseInt(mmssMatch[2], 10);
+    const num = parseInt(s, 10);
+    if (!isNaN(num) && num > 0) return num <= 10 ? num * 60 : num;
+  }
+  return 0;
+}
+
 /** Guided workout: one exercise (or superset) at a time, with a running clock. */
 export default function WorkoutPlayer({
   dayName, steps, stepIndex, startedAt, doneIds, onStepChange, onExit, onFinish, renderItem,
 }: Props) {
   const [now, setNow] = useState(() => Date.now());
+  const [resting, setResting] = useState(false);
+  const [restSeconds, setRestSeconds] = useState(0);
+
   useEffect(() => {
     const t = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(t);
@@ -40,10 +61,23 @@ export default function WorkoutPlayer({
   const stepDone = (s: WorkoutStep<PortalItem>) => s.items.length > 0 && s.items.every((i) => doneIds.has(i.id));
 
   useEffect(() => {
+    setResting(false);
     window.scrollTo({ top: 0 });
   }, [index]);
 
   const go = (i: number) => onStepChange(Math.min(Math.max(0, i), steps.length - 1));
+
+  const goNext = useCallback(() => {
+    if (isLast) return;
+    const rest = parseRestSeconds(step);
+    if (rest > 0 && !resting) {
+      setRestSeconds(rest);
+      setResting(true);
+    } else {
+      setResting(false);
+      go(index + 1);
+    }
+  }, [index, isLast, step, resting]);
   const meta = step?.isSuperset ? getSupersetMeta(step.items.length) : null;
   const nextName = next
     ? next.items.map((i) => i.exercise_name || "Ejercicio").join(" + ") || "Notas"
@@ -102,7 +136,7 @@ export default function WorkoutPlayer({
         </div>
       </header>
 
-      {step && (
+      {step && !resting && (
         <main key={index} className="max-w-[420px] mx-auto px-4 pt-4 space-y-3 animate-fade-in">
           <div className="flex items-end justify-between gap-3">
             <div className="min-w-0">
@@ -162,6 +196,25 @@ export default function WorkoutPlayer({
         </main>
       )}
 
+      {resting && (
+        <main className="max-w-[420px] mx-auto px-4 pt-8 animate-fade-in">
+          <RestTimer
+            seconds={restSeconds}
+            onDone={() => { setResting(false); go(index + 1); }}
+            onSkip={() => { setResting(false); go(index + 1); }}
+            accent={ACCENT}
+          />
+          {nextName && (
+            <p className="text-center font-portal-sans text-[13px] mt-2" style={{ color: MUTED }}>
+              <span className="font-portal-mono uppercase text-[10px] font-semibold mr-1.5" style={{ color: LABEL, letterSpacing: "0.1em" }}>
+                Sigue:
+              </span>
+              {nextName}
+            </p>
+          )}
+        </main>
+      )}
+
       <div className="fixed bottom-0 left-0 right-0 z-30" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
         <div className="max-w-[420px] mx-auto px-4 pb-4">
           <div
@@ -189,11 +242,11 @@ export default function WorkoutPlayer({
             ) : (
               <button
                 type="button"
-                onClick={() => go(index + 1)}
+                onClick={goNext}
                 className="flex-1 h-12 rounded-xl font-portal-sans text-[14px] font-bold inline-flex items-center justify-center gap-2 active:scale-[0.98] transition"
-                style={{ backgroundColor: ACCENT, color: "#FFFFFF" }}
+                style={{ backgroundColor: resting ? MUTED : ACCENT, color: "#FFFFFF" }}
               >
-                Siguiente <ArrowRight className="h-4 w-4" />
+                {resting ? <>Saltar <SkipForward className="h-4 w-4" /></> : <>Siguiente <ArrowRight className="h-4 w-4" /></>}
               </button>
             )}
           </div>
